@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171222">
+    <meta name="description" content="Solve the Rising Water Chamber, then face five wave nodes, rising tides, moving platforms, and mainspring coils in the Master Clock Challenge.">
+    <title>POCKETWATCH — The Lost Time Mechanism</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="page-heading">
+        <p class="eyebrow">A LITTLE CLOCKWORK ADVENTURE</p>
+        <h1>POCKETWATCH</h1>
+        <p class="subtitle">THE LOST TIME MECHANISM</p>
+      </header>
+
+      <section class="game-frame" aria-label="Pocketwatch game">
+        <div class="game-hud" id="game-hud" aria-label="Game status" hidden>
+          <div class="hud-stat">
+            <span class="hud-label">CHAMBER</span>
+            <strong class="hud-value" id="hud-level">—</strong>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">SCORE</span>
+            <strong class="hud-value" id="hud-score">0</strong>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">INTEGRITY</span>
+            <strong class="hud-value" id="hud-health">3 / 3</strong>
+          </div>
+          <div class="hud-stat" id="hud-water-card">
+            <span class="hud-label">WATER</span>
+            <strong class="hud-value" id="hud-water">—</strong>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">COUNTDOWN</span>
+            <strong class="hud-value" id="hud-countdown">—</strong>
+          </div>
+          <div class="hud-stat hud-progress-stat">
+            <span class="hud-label">PUZZLE PROGRESS</span>
+            <strong class="hud-value" id="hud-progress-label">0 / 0</strong>
+            <span class="hud-progress-track" aria-hidden="true"><span id="hud-progress"></span></span>
+          </div>
+          <button class="pause-button" id="pause-button" type="button" aria-label="Pause game">Ⅱ <span>Pause</span></button>
+        </div>
+
+        <div class="canvas-wrap">
+          <div class="loading-screen" id="loading-screen" role="status">
+            <span class="loading-clock" aria-hidden="true"></span>
+            <p>Winding the mechanism<span class="loading-dots">...</span></p>
+          </div>
+          <canvas id="game-canvas" width="1000" height="600" tabindex="0" aria-label="Three-chamber pocketwatch game. Solve wave interference puzzles, manage rising water, use moving platforms, and dodge warning mainspring coils with limited integrity.">
+            Your browser does not support HTML Canvas. Please try a modern browser.
+          </canvas>
+
+          <section class="screen-overlay title-screen" id="title-screen" aria-labelledby="title-screen-heading" hidden>
+            <div class="title-ornament" aria-hidden="true">
+              <span class="orbit orbit-one"></span>
+              <span class="orbit orbit-two"></span>
+              <span class="orbit-core">✦</span>
+            </div>
+            <div class="screen-card title-card">
+              <p class="eyebrow">A LITTLE CLOCKWORK ADVENTURE</p>
+              <h2 id="title-screen-heading">POCKETWATCH</h2>
+              <p class="title-subtitle">THE LOST TIME MECHANISM</p>
+              <p class="title-description">Three chambers. Six gears. One heart of the clock.</p>
+              <label class="level-select-label" for="level-select">CHOOSE YOUR CHAMBER</label>
+              <select id="level-select">
+                <option value="0">I · The First Escape</option>
+                <option value="1">II · The Rising Water Chamber</option>
+                <option value="2">III · The Master Clock Challenge</option>
+              </select>
+              <div class="screen-actions">
+                <button class="button button-primary" id="start-button" type="button" disabled>Loading...</button>
+                <button class="button button-secondary" id="instructions-button" type="button">Instructions</button>
+              </div>
+              <p class="title-footnote">BEST EXPERIENCED WITH A KEYBOARD</p>
+            </div>
+          </section>
+
+          <section class="screen-overlay" id="instructions-screen" role="dialog" aria-modal="true" aria-labelledby="instructions-heading" hidden>
+            <div class="screen-card text-card">
+              <p class="eyebrow">FIELD NOTES</p>
+              <h2 id="instructions-heading">How to play</h2>
+              <div class="instruction-list">
+                <p><strong>Move & hop</strong><span>W A S D or arrow keys · Space to hop over coils.</span></p>
+                <p><strong>Wave tuning</strong><span>Tab selects a splitter · Shift + ←/→ slides · Q reverses · E changes phase · drag to move.</span></p>
+                <p><strong>Interact</strong><span>Press E near levers and switches. Collect brass gears and follow each chamber's objective.</span></p>
+                <p><strong>Stay alive</strong><span>Watch coil warning flashes. Three hits unwind your mainspring; respawn to retry the chamber.</span></p>
+                <p><strong>Final chamber</strong><span>Cancel C–D, A–B, D–E, B–C. Release the tide, then set the three dry levers in order within 75 seconds.</span></p>
+              </div>
+              <button class="button button-primary" id="close-instructions-button" type="button">Back to game</button>
+            </div>
+          </section>
+
+          <section class="screen-overlay" id="pause-screen" role="dialog" aria-modal="true" aria-labelledby="pause-heading" hidden>
+            <div class="screen-card compact-card">
+              <p class="eyebrow">THE CLOCK IS HELD</p>
+              <h2 id="pause-heading">Paused</h2>
+              <p>The gears are still. Take a breath, then wind onward.</p>
+              <div class="screen-actions stacked-actions">
+                <button class="button button-primary" id="resume-button" type="button">Resume</button>
+                <button class="button button-secondary" id="restart-button" type="button">Restart chamber</button>
+                <button class="button button-quiet" id="main-menu-button" type="button">Main menu</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen-overlay" id="level-complete-screen" role="dialog" aria-modal="true" aria-labelledby="level-complete-title" hidden>
+            <div class="screen-card compact-card">
+              <p class="eyebrow">CHAMBER COMPLETE</p>
+              <h2 id="level-complete-title">The First Escape</h2>
+              <p id="level-complete-description">The mechanism is aligned. Onward.</p>
+              <p class="result-score" id="level-complete-score">SCORE · 0</p>
+              <div class="screen-actions stacked-actions">
+                <button class="button button-primary" id="continue-button" type="button">Continue</button>
+                <button class="button button-secondary" id="level-restart-button" type="button">Replay chamber</button>
+                <button class="button button-quiet" id="level-menu-button" type="button">Main menu</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen-overlay" id="game-over-screen" role="dialog" aria-modal="true" aria-labelledby="game-over-heading" hidden>
+            <div class="screen-card compact-card">
+              <p class="eyebrow">THE MAINSPRING HAS UNWOUND</p>
+              <h2 id="game-over-heading">Chamber lost</h2>
+              <p>Your gears and mechanisms are safe. Rewind to the chamber entrance and try again.</p>
+              <div class="screen-actions stacked-actions">
+                <button class="button button-primary" id="respawn-button" type="button">Respawn at entrance</button>
+                <button class="button button-secondary" id="game-over-restart-button" type="button">Restart chamber</button>
+                <button class="button button-quiet" id="game-over-menu-button" type="button">Main menu</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen-overlay victory-screen" id="victory-screen" role="dialog" aria-modal="true" aria-labelledby="victory-heading" hidden>
+            <div class="screen-card compact-card">
+              <p class="eyebrow">TIME, RESTORED</p>
+              <h2 id="victory-heading">The Master Clock awakens</h2>
+              <p>Every gear and ripple falls into perfect time. The pocketwatch beats again.</p>
+              <p class="result-score" id="victory-score">FINAL SCORE · 0</p>
+              <div class="screen-actions stacked-actions">
+                <button class="button button-primary" id="play-again-button" type="button">Play again</button>
+                <button class="button button-quiet" id="victory-menu-button" type="button">Main menu</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <div class="game-actions">
+        <p class="game-message" id="game-message" aria-live="polite">A quiet clockwork world waits in the dark.</p>
+      </div>
+
+      <details class="audio-settings" id="audio-settings">
+        <summary>♫ Sound settings</summary>
+        <div class="audio-settings-panel">
+          <button class="button button-secondary audio-mute" id="audio-mute" type="button" aria-pressed="false">Mute sound</button>
+          <label class="volume-control" for="audio-volume">
+            <span>MASTER VOLUME</span>
+            <input id="audio-volume" type="range" min="0" max="100" step="1" value="45">
+            <output id="audio-volume-value" for="audio-volume">45%</output>
+          </label>
+          <p class="audio-status" id="audio-status" aria-live="polite">Sound begins when you start a chamber.</p>
+        </div>
+      </details>
+
+      <footer class="how-to-play">
+        <span class="controls-label">HOW TO PLAY</span>
+        <span>Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>; press <kbd>Space</kbd> to hop. Arrow keys move in chambers 2–3.</span>
+        <span>Wave puzzles: <kbd>Tab</kbd> select · <kbd>←</kbd>/<kbd>→</kbd> slide in chamber 1 · <kbd>Shift</kbd>+<kbd>←</kbd>/<kbd>→</kbd> slide in chamber 2 · <kbd>Q</kbd> direction · <kbd>E</kbd> phase or interact · drag a splitter.</span>
+        <span>Press <kbd>E</kbd> near a lever or switch; push blocks and stand on or cover pressure plates.</span>
+        <span>Chamber 2: cancel both wave channels, activate the west and east tuners, stabilize Node B, then release the surge drain. Pull both lower levers when dry.</span>
+        <span>Chamber 3: cancel C-D, A-B, D-E, then B-C. Find the hidden tide release, wait for the lower controls to dry, then set the three levers in order within 75 seconds before igniting the master clock.</span>
+        <span>Coils: watch for the flashing warning before they reverse, then hop over them. Three hits trigger a safe respawn; brief invulnerability follows each hit.</span>
+      </footer>
+    </main>
+  </body>
+</html>
