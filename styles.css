@@ -1,0 +1,105 @@
+:root {
+  color-scheme: dark;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #eadfc8;
+  background: #100d18;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --brass: #e2bd76;
+  --copper: #a96846;
+  --copper-dark: #543443;
+  --blue: #75dff2;
+  --muted: #b9b1c6;
+  --panel: rgba(24, 19, 34, 0.96);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 5%, rgba(119, 74, 99, 0.23), transparent 43%),
+    radial-gradient(ellipse at 10% 85%, rgba(45, 122, 150, 0.1), transparent 38%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 5px),
+    #100d18;
+}
+
+button,
+select,
+kbd {
+  font: inherit;
+}
+
+button,
+select {
+  color: inherit;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid #8cecff;
+  outline-offset: 3px;
+}
+
+.game-shell {
+  width: min(100% - 32px, 1120px);
+  margin: 0 auto;
+  padding: 26px 0 24px;
+}
+
+.page-heading {
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.eyebrow,
+.subtitle,
+.hud-label,
+.controls-label,
+.level-select-label,
+.title-footnote {
+  font-family: "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.page-heading .eyebrow {
+  margin: 0 0 5px;
+  color: #c49a5e;
+  font-size: 0.66rem;
+}
+
+.page-heading h1 {
+  margin: 0;
+  color: #f0d093;
+  font-size: clamp(2rem, 6vw, 3.35rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-shadow: 0 2px 22px rgba(220, 174, 98, 0.33);
+}
+
+.page-heading .subtitle {
+  margin: 8px 0 0;
+  color: #c1b0ce;
+  font-size: 0.7rem;
+}
+
+.game-frame {
+  overflow: hidden;
+  border: 1px solid #96704d;
+  border-radius: 7px;
+  background: #171222;
+  box-shadow:
+    0 18px 56px rgba(0, 0, 0, 0.62),
+    0 0 0 4px rgba(142, 103, 65, 0.12),
+    0 0 38px rgba(79, 181, 204, 0.08);
+}
