@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#29302d"/>
+      <stop offset="1" stop-color="#171d1b"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#34332a"/>
+      <stop offset="1" stop-color="#171b19"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#8f6937" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#8f6937" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="brick" width="112" height="54" patternUnits="userSpaceOnUse">
+      <path d="M0 0h112M0 27h112M56 0v27M0 27v27" fill="none" stroke="#718078" stroke-opacity=".11" stroke-width="2"/>
+    </pattern>
+    <pattern id="floor-lines" width="140" height="62" patternUnits="userSpaceOnUse">
+      <path d="M0 0h140M25 0v62M112 0v62" fill="none" stroke="#b09a68" stroke-opacity=".11" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="600" fill="url(#wall)"/>
+  <rect width="1000" height="420" fill="url(#brick)"/>
+  <ellipse cx="516" cy="250" rx="480" ry="260" fill="url(#glow)"/>
+  <path d="M0 422h1000v178H0z" fill="url(#floor)"/>
+  <path d="M0 422h1000v178H0z" fill="url(#floor-lines)"/>
+  <path d="M0 420h1000" stroke="#9e8453" stroke-opacity=".55" stroke-width="5"/>
+  <g fill="none" stroke="#a27e43" stroke-opacity=".45" stroke-width="8">
+    <path d="M54 0v421M946 0v421M54 92h96v160H54M946 92h-96v160h96"/>
+    <circle cx="102" cy="173" r="52"/><circle cx="898" cy="173" r="52"/>
+    <circle cx="102" cy="173" r="16"/><circle cx="898" cy="173" r="16"/>
+  </g>
+  <g fill="none" stroke="#c09a56" stroke-opacity=".38" stroke-width="7">
+    <circle cx="500" cy="145" r="92"/>
+    <circle cx="500" cy="145" r="65"/>
+    <circle cx="500" cy="145" r="7" fill="#c09a56"/>
+    <path d="M500 145l-26-42m26 42 39 15"/>
+    <path d="M500 53v18m0 148v18m-92-92h18m148 0h18M435 80l13 13m104 104 13 13m0-130-13 13M448 197l-13 13"/>
+  </g>
+  <g fill="#c39b54" opacity=".55">
+    <circle cx="90" cy="56" r="5"/><circle cx="910" cy="56" r="5"/>
+    <circle cx="178" cy="358" r="3"/><circle cx="826" cy="353" r="3"/>
+  </g>
+  <path d="M0 0h1000v600H0z" fill="#080b0a" opacity=".18"/>
+</svg>
