@@ -225,8 +225,15 @@ function drawLevelComplete(time) {
   drawGame(time);
   context.fillStyle = "rgba(12, 9, 20, 0.78)";
   context.fillRect(0, 0, WIDTH, HEIGHT);
-  drawCenteredText("THE FIRST ESCAPE", 240, "bold 46px Georgia", "#f0d39a");
+  drawCenteredText(currentRoom().name.toUpperCase(), 240, "bold 46px Georgia", "#f0d39a");
   drawCenteredText("The waves are still. The exit is open.", 286, "19px Georgia", "#d9c9ad");
   drawCenteredText(`FINAL SCORE · ${completedLevelScore} POINTS`, 332, "bold 22px Georgia", "#aaffdf");
-  drawCenteredText("Press Continue below when you're ready for Chamber 2.", 382, "17px Georgia", "#c5b9d1");
+  drawCenteredText(
+    currentLevel < levels.length - 1
+      ? `Press Continue below when you're ready for Chamber ${currentLevel + 2}.`
+      : "Press Continue below to complete your run.",
+    382,
+    "17px Georgia",
+    "#c5b9d1"
+  );
 }
