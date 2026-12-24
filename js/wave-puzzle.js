@@ -146,6 +146,7 @@ function evaluateWavePuzzle() {
 
 function updateWaveMessage() {
   evaluateWavePuzzle();
+  if (waveSplitters.length === 0 || !waveSplitters[selectedSplitter]) return;
   if (currentLevel === 1) {
     const splitter = waveSplitters[selectedSplitter];
     const channel = getSplitterChannel(splitter);
